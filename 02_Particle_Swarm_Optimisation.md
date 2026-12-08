@@ -108,6 +108,10 @@ Source file: [`02_Particle_Swarm_Optimisation.cpp`](02_Particle_Swarm_Optimisati
 #include <random>
 #include <vector>
 
+double clampVal(double v, double lo, double hi) {
+    return std::max(lo, std::min(hi, v));
+}
+
 double rastrigin(const std::vector<double>& pos) {
     const double pi = std::acos(-1.0);
     double sum = 10.0 * pos.size();
@@ -170,8 +174,8 @@ int main() {
                 p.vel[d] = w * p.vel[d]
                          + c1 * r1 * (p.pBest[d] - p.pos[d])
                          + c2 * r2 * (gBest[d] - p.pos[d]);
-                p.vel[d] = std::clamp(p.vel[d], -2.0, 2.0);
-                p.pos[d] = std::clamp(p.pos[d] + p.vel[d], minBound, maxBound);
+                p.vel[d] = clampVal(p.vel[d], -2.0, 2.0);
+                p.pos[d] = clampVal(p.pos[d] + p.vel[d], minBound, maxBound);
             }
 
             double val = rastrigin(p.pos);

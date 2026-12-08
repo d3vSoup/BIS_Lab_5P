@@ -6,6 +6,10 @@
 #include <thread>
 #include <vector>
 
+double clampVal(double v, double lo, double hi) {
+    return std::max(lo, std::min(hi, v));
+}
+
 struct Cell {
     double x;
     double y;
@@ -75,8 +79,8 @@ int main() {
                         double alpha = rand01(rng);
                         double childX = alpha * grid[r][c].x + (1.0 - alpha) * bestNeighbor.x + mutDist(rng);
                         double childY = alpha * grid[r][c].y + (1.0 - alpha) * bestNeighbor.y + mutDist(rng);
-                        childX = std::clamp(childX, minBound, maxBound);
-                        childY = std::clamp(childY, minBound, maxBound);
+                        childX = clampVal(childX, minBound, maxBound);
+                        childY = clampVal(childY, minBound, maxBound);
                         double childFit = rastrigin(childX, childY);
 
                         if (childFit < grid[r][c].fitness) {

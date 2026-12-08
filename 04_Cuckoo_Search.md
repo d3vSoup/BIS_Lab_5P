@@ -106,6 +106,10 @@ Source file: [`04_Cuckoo_Search.cpp`](04_Cuckoo_Search.cpp)
 #include <random>
 #include <vector>
 
+double clampVal(double v, double lo, double hi) {
+    return std::max(lo, std::min(hi, v));
+}
+
 double objective(const std::vector<double>& x) {
     double a = 1.0 - x[0];
     double b = x[1] - x[0] * x[0];
@@ -160,7 +164,7 @@ int main() {
             double v = normV(rng);
             double step = u / std::pow(std::abs(v) + 1e-12, 1.0 / beta);
             newSol[d] += alpha * step * (nests[i][d] - bestNest[d]);
-            newSol[d] = std::clamp(newSol[d], minBound, maxBound);
+            newSol[d] = clampVal(newSol[d], minBound, maxBound);
         }
 
         double newFit = objective(newSol);
@@ -178,7 +182,7 @@ int main() {
                 std::vector<double> cand(dims);
                 for (int d = 0; d < dims; ++d) {
                     cand[d] = nests[k][d] + stepSize * (nests[r1][d] - nests[r2][d]);
-                    cand[d] = std::clamp(cand[d], minBound, maxBound);
+                    cand[d] = clampVal(cand[d], minBound, maxBound);
                 }
                 double candFit = objective(cand);
                 if (candFit < fitness[k]) {

@@ -100,6 +100,10 @@ Source file: [`05_Grey_Wolf_Optimisation.cpp`](05_Grey_Wolf_Optimisation.cpp)
 #include <random>
 #include <vector>
 
+double clampVal(double v, double lo, double hi) {
+    return std::max(lo, std::min(hi, v));
+}
+
 double sphere(const std::vector<double>& x) {
     double sum = 0.0;
     for (double v : x) sum += v * v;
@@ -171,7 +175,7 @@ int main() {
                 double D_delta = std::abs(C3 * deltaPos[d] - wolves[i][d]);
                 double X3 = deltaPos[d] - A3 * D_delta;
 
-                wolves[i][d] = std::clamp((X1 + X2 + X3) / 3.0, minBound, maxBound);
+                wolves[i][d] = clampVal((X1 + X2 + X3) / 3.0, minBound, maxBound);
             }
         }
 

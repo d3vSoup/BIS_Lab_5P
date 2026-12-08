@@ -171,9 +171,9 @@ std::string toInfix(const std::vector<Node>& tree, int nodeIdx) {
 double evaluateFitness(const std::string& gene, const std::vector<std::pair<double, double>>& data) {
     auto tree = buildET(gene);
     double sse = 0.0;
-    for (const auto& [x, y] : data) {
-        double pred = evalET(tree, 0, x);
-        double err = pred - y;
+    for (const auto& pt : data) {
+        double pred = evalET(tree, 0, pt.first);
+        double err = pred - pt.second;
         sse += err * err;
     }
     return 1000.0 / (1.0 + sse);
@@ -282,10 +282,10 @@ int main() {
     std::cout << "Expression   : " << toInfix(bestTree, 0) << "\n";
     std::cout << "Fitness      : " << std::fixed << std::setprecision(4) << bestFit << " / 1000.0000\n\n";
     std::cout << "Verification on Dataset:\n";
-    for (const auto& [x, y] : dataset) {
-        double pred = evalET(bestTree, 0, x);
-        std::cout << "  x = " << std::setw(2) << static_cast<int>(x)
-                  << " | Target y = " << std::setw(2) << static_cast<int>(y)
+    for (const auto& pt : dataset) {
+        double pred = evalET(bestTree, 0, pt.first);
+        std::cout << "  x = " << std::setw(2) << static_cast<int>(pt.first)
+                  << " | Target y = " << std::setw(2) << static_cast<int>(pt.second)
                   << " | Predicted = " << std::setw(2) << static_cast<int>(pred) << "\n";
     }
     return 0;
